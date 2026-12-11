@@ -28,7 +28,7 @@ int findKthLargest(int* nums, int numsSize, int k) {
 
    for(int i = numsSize - 1 ; i >= numsSize - k ; i--){
         swap(nums , nums + i);
-        if(i >= numsSize - k) heapify(nums , i , 0);
+        heapify(nums , i , 0);
    }
     
     return nums[numsSize - k];
