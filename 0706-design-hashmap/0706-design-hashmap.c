@@ -26,13 +26,8 @@ void pushNode(Node **head, Node *newNode) {
         return;
     }
 
-    Node *current = *head;
-
-    while (current->next != NULL) {
-        current = current->next;
-    }
-
-    current->next = newNode;
+    newNode->next = *head;
+    *head = newNode;
 }
 
 void pullNode(Node **head, int key) {
