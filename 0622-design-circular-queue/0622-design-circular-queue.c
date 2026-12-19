@@ -1,6 +1,3 @@
-
-
-
 typedef struct {
     int *items , front , rear , limit;
 } MyCircularQueue;
