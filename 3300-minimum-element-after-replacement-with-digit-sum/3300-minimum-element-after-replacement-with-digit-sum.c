@@ -8,6 +8,7 @@ int sumOfDigits(int num){
 
     return sum;
 }
+
 int minElement(int* nums, int numsSize) {
     int min =sumOfDigits(nums[0]);
 
