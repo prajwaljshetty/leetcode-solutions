@@ -6,14 +6,10 @@
  * };
  */
 void deleteNode(struct ListNode* node) {
-    struct ListNode* prev = NULL;
+    struct ListNode* temp = node->next;
 
-    while(node->next != NULL){
-        node->val = node->next->val;
-        prev = node;
-        node = node->next;
-    }
-
-    prev->next = NULL;
-    free(node);
+    node->val = node->next->val;
+    node->next = node->next->next;
+    
+    free(temp);
 }
