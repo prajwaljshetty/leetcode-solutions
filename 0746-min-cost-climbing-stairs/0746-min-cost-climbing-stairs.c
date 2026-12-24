@@ -1,5 +1,3 @@
-
-
 int calculate(int index , int *dp , int *cost , int limit){
     if(index >= limit || dp[index] != -1) 
         return index >= limit ? 0 : dp[index];
