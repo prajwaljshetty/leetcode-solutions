@@ -1,19 +1,15 @@
 class Solution {
     public int robMoney(int[] house , int[] dp ,  int index){
-        if(
-            (index >= house.length) ||
-            (index < house.length && dp[index] != -1)
-        )
-            return (index >= house.length) ? 0 : dp[index];
+        if(index >= house.length)
+            return 0;
+        
+        if(dp[index] != -1)
+            return dp[index];
+        
+        int robbed = house[index] + robMoney(house , dp , index + 2);
+        int skipped = robMoney(house , dp , index + 1);
 
-        int money = 0;
-
-        for(int i = index + 2 ; i < house.length ; i++){
-            dp[i] = dp[i] == -1 ? robMoney(house , dp , i) : dp[i];
-            money = dp[i] > money ? dp[i] : money;
-        }
-
-        dp[index] = money + house[index];
+        dp[index] = Math.max(robbed , skipped);
 
         return dp[index];
     }
@@ -25,11 +21,9 @@ class Solution {
         int maxMoney = Integer.MIN_VALUE;
 
         for(int i = 0 ; i < nums.length ; i++){
-            int robbedMoney = robMoney(nums , dp , i);
-            maxMoney = robbedMoney > maxMoney ? robbedMoney : maxMoney;
+            maxMoney = Math.max(maxMoney , robMoney(nums , dp , i));
         }
 
         return maxMoney;
-
     }
 }
