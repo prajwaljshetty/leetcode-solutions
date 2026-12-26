@@ -1,20 +1,22 @@
 class Solution {
-    public int compute(int[][] grid , int[][] dp ,  int x , int y , int xTarget , int yTarget){
-        if(x > xTarget || y > yTarget)
+    public int compute(int[][] grid, int[][] dp, int x, int y, int xTarget, int yTarget) {
+        if (x > xTarget || y > yTarget)
             return Integer.MAX_VALUE;
-        
-        if(x == xTarget && y == yTarget)
+
+        if (x == xTarget && y == yTarget)
             return grid[x][y];
-        
-        if(dp[x][y] != -1)
+
+        if (dp[x][y] != -1)
             return dp[x][y];
-        
-        return (
-            dp[x][y] = Math.min(
-                compute(grid , dp , x + 1 , y , xTarget , yTarget) ,
-                compute(grid , dp , x , y + 1 , xTarget , yTarget)
-            ) + grid[x][y]
-        );
+
+        int down = compute(grid, dp, x + 1, y, xTarget, yTarget);
+        int right = compute(grid, dp, x, y + 1, xTarget, yTarget);
+
+        int min = Math.min(down, right);
+
+        return dp[x][y] = min == Integer.MAX_VALUE
+            ? min
+            : min + grid[x][y];
     }
 
     public int minPathSum(int[][] grid) {
